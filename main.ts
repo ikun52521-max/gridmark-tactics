@@ -1,3 +1,19 @@
+// Gridmark — Turn-Based Tactics (entry for best-turn-based-tactics-game-20261213-1600).
+//
+// The game itself lives in game/ (plain static files a desktop browser loads offline: game/index.html
+// plus its ES modules, no libraries and no network requests). This program hands it in: it copies
+// game/ and screenshots/ from beside this file to the output directory and writes
+// /output/dossier.json, the summary the judge reads, with the vendored make.fun library.
+//
+// Gridmark is an original turn-based tactics game. Four heroes — Bram the Vanguard, Lyra the Ranger,
+// Fen the Mystic and Pip the Cleric — fight the ember clan across three missions: Ember Crossing,
+// Thornwood Ambush, and a final stand against the Emberlord in the Ashen Keep. Battles play out on a
+// 12x9 grid of plains, forest, hills, water and rock; terrain costs movement and grants defence, so
+// where a hero stands matters as much as whom they hit. Each hero has one signature ability — Bulwark,
+// Longshot, Ember Burst, Mend — and every living unit acts in speed order, the enemy clan taking its
+// turn after the player's squad. Click a hero to see its blue move range and red attack range, hover
+// an enemy for a live hit-chance and damage preview; Space ends the turn, R restarts the mission.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -23,6 +39,7 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+console.log('Gridmark — Turn-Based Tactics: packaging the game and writing the dossier…');
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
